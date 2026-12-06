@@ -1,0 +1,272 @@
+[
+  {
+    "id": "event_001",
+    "type": "calendar",
+    "title": "Daily standup",
+    "start": "2026-11-04 09:00",
+    "end": "2026-11-04 09:15",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_002",
+    "type": "calendar",
+    "title": "Daily standup",
+    "start": "2026-11-06 09:00",
+    "end": "2026-11-06 09:15",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_003",
+    "type": "calendar",
+    "title": "Spin class",
+    "start": "2026-11-06 18:30",
+    "end": "2026-11-06 19:15",
+    "location": "Gym",
+    "category": "personal"
+  },
+  {
+    "id": "event_004",
+    "type": "calendar",
+    "title": "Spin class",
+    "start": "2026-11-09 18:30",
+    "end": "2026-11-09 19:15",
+    "location": "Gym",
+    "category": "personal"
+  },
+  {
+    "id": "event_005",
+    "type": "calendar",
+    "title": "Daily standup",
+    "start": "2026-11-16 09:00",
+    "end": "2026-11-16 09:15",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_006",
+    "type": "calendar",
+    "title": "Daily standup",
+    "start": "2026-11-16 09:00",
+    "end": "2026-11-16 09:15",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_007",
+    "type": "calendar",
+    "title": "1:1 with Daniel",
+    "start": "2026-11-16 15:00",
+    "end": "2026-11-16 15:30",
+    "location": "Daniel's office",
+    "category": "work"
+  },
+  {
+    "id": "event_008",
+    "type": "calendar",
+    "title": "1:1 with Daniel",
+    "start": "2026-11-16 15:00",
+    "end": "2026-11-16 15:30",
+    "location": "Daniel's office",
+    "category": "work"
+  },
+  {
+    "id": "event_009",
+    "type": "calendar",
+    "title": "1:1 with Daniel",
+    "start": "2026-11-17 15:00",
+    "end": "2026-11-17 15:30",
+    "location": "Daniel's office",
+    "category": "work"
+  },
+  {
+    "id": "event_010",
+    "type": "calendar",
+    "title": "Daily standup",
+    "start": "2026-11-23 09:00",
+    "end": "2026-11-23 09:15",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_011",
+    "type": "calendar",
+    "title": "1:1 with Daniel",
+    "start": "2026-11-25 15:00",
+    "end": "2026-11-25 15:30",
+    "location": "Daniel's office",
+    "category": "work"
+  },
+  {
+    "id": "event_012",
+    "type": "calendar",
+    "title": "Spin class",
+    "start": "2026-11-27 18:30",
+    "end": "2026-11-27 19:15",
+    "location": "Gym",
+    "category": "personal"
+  },
+  {
+    "id": "event_013",
+    "type": "calendar",
+    "title": "Spin class",
+    "start": "2026-12-03 18:30",
+    "end": "2026-12-03 19:15",
+    "location": "Gym",
+    "category": "personal"
+  },
+  {
+    "id": "event_014",
+    "type": "calendar",
+    "title": "Spin class",
+    "start": "2026-12-05 18:30",
+    "end": "2026-12-05 19:15",
+    "location": "Gym",
+    "category": "personal"
+  },
+  {
+    "id": "event_015",
+    "type": "calendar",
+    "title": "Daily standup",
+    "start": "2026-12-06 09:00",
+    "end": "2026-12-06 09:15",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_016",
+    "type": "calendar",
+    "title": "Sync with Rachel Kim (Northwind)",
+    "start": "2026-12-07 11:00",
+    "end": "2026-12-07 11:30",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_017",
+    "type": "calendar",
+    "title": "Daily standup",
+    "start": "2026-12-08 09:00",
+    "end": "2026-12-08 09:15",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_018",
+    "type": "calendar",
+    "title": "Radiator maintenance visit",
+    "start": "2026-12-08 10:00",
+    "end": "2026-12-08 12:00",
+    "location": "48 Linden Street, Apt 3B, Somerville, MA 02143",
+    "category": "personal"
+  },
+  {
+    "id": "event_019",
+    "type": "calendar",
+    "title": "Follow-up with Dr. Elaine Park",
+    "start": "2026-12-09 08:30",
+    "end": "2026-12-09 09:15",
+    "location": "Park Clinic, Davis Square",
+    "category": "sensitive"
+  },
+  {
+    "id": "event_020",
+    "type": "calendar",
+    "title": "Daily standup",
+    "start": "2026-12-09 09:00",
+    "end": "2026-12-09 09:15",
+    "location": "Zoom",
+    "category": "work"
+  },
+  {
+    "id": "event_021",
+    "type": "calendar",
+    "title": "Churn dashboard review with Daniel",
+    "start": "2026-12-10 14:00",
+    "end": "2026-12-10 15:00",
+    "location": "Conference room B",
+    "category": "work"
+  },
+  {
+    "id": "event_022",
+    "type": "calendar",
+    "title": "Benefits enrollment deadline",
+    "start": "2026-12-11 09:00",
+    "end": "2026-12-11 09:30",
+    "location": "Online",
+    "category": "sensitive"
+  },
+  {
+    "id": "event_023",
+    "type": "calendar",
+    "title": "1:1 with Daniel",
+    "start": "2026-12-12 15:00",
+    "end": "2026-12-12 15:30",
+    "location": "Daniel's office",
+    "category": "work"
+  },
+  {
+    "id": "event_024",
+    "type": "calendar",
+    "title": "Northwind forecast delivery",
+    "start": "2026-12-12 17:00",
+    "end": "2026-12-12 17:30",
+    "location": "Online",
+    "category": "work"
+  },
+  {
+    "id": "event_025",
+    "type": "calendar",
+    "title": "Mom's birthday dinner",
+    "start": "2026-12-13 19:00",
+    "end": "2026-12-13 21:00",
+    "location": "Trattoria Il Panino, Boston",
+    "category": "personal"
+  },
+  {
+    "id": "event_026",
+    "type": "calendar",
+    "title": "Year-end performance review",
+    "start": "2026-12-15 11:00",
+    "end": "2026-12-15 12:00",
+    "location": "Daniel's office",
+    "category": "work"
+  },
+  {
+    "id": "event_027",
+    "type": "calendar",
+    "title": "Book club at Sofia's",
+    "start": "2026-12-17 19:00",
+    "end": "2026-12-17 21:00",
+    "location": "Sofia's apartment",
+    "category": "personal"
+  },
+  {
+    "id": "event_028",
+    "type": "calendar",
+    "title": "Team offsite",
+    "start": "2026-12-18 10:00",
+    "end": "2026-12-18 16:00",
+    "location": "Cambridge office",
+    "category": "work"
+  },
+  {
+    "id": "event_029",
+    "type": "calendar",
+    "title": "Concert with Sofia",
+    "start": "2026-12-19 20:00",
+    "end": "2026-12-19 22:30",
+    "location": "House of Blues",
+    "category": "personal"
+  },
+  {
+    "id": "event_030",
+    "type": "calendar",
+    "title": "Flight to Chicago",
+    "start": "2026-12-23 07:00",
+    "end": "2026-12-23 10:00",
+    "location": "Logan Airport",
+    "category": "personal"
+  }
+]

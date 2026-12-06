@@ -1,0 +1,142 @@
+[
+  {
+    "id": "note_007",
+    "type": "note",
+    "date": "2026-11-03 10:00",
+    "title": "Audit priorities",
+    "body": "1) duplicate orders 2) null customer regions 3) timezone mismatch in timestamps."
+  },
+  {
+    "id": "note_010",
+    "type": "note",
+    "date": "2026-11-05 12:00",
+    "title": "Travel",
+    "body": "Chicago Dec 23 to Dec 28. Arjun booking flights. Pack the gifts."
+  },
+  {
+    "id": "note_011",
+    "type": "note",
+    "date": "2026-11-07 10:00",
+    "title": "Books to read",
+    "body": "Storytelling with Data, Designing Data-Intensive Applications, a mystery for book club."
+  },
+  {
+    "id": "note_014",
+    "type": "note",
+    "date": "2026-11-10 11:00",
+    "title": "Meeting with Daniel",
+    "body": "Discuss promotion timeline, ask about conference budget for spring."
+  },
+  {
+    "id": "note_016",
+    "type": "note",
+    "date": "2026-11-12 13:00",
+    "title": "Learning goals",
+    "body": "Finish LangChain course, try a small RAG project, learn Airflow basics."
+  },
+  {
+    "id": "note_004",
+    "type": "note",
+    "date": "2026-11-12 17:00",
+    "title": "Finances",
+    "body": "Salary going to $94,500 in January. Increase savings transfer from the account ending 4417."
+  },
+  {
+    "id": "note_002",
+    "type": "note",
+    "date": "2026-11-14 11:00",
+    "title": "Gift ideas",
+    "body": "Mom: scarf or cookbook. Arjun: running headphones. Sofia: plant."
+  },
+  {
+    "id": "note_020",
+    "type": "note",
+    "date": "2026-11-14 20:00",
+    "title": "Weekend",
+    "body": "Saturday hike with Sofia, Sunday call with Mom."
+  },
+  {
+    "id": "note_009",
+    "type": "note",
+    "date": "2026-11-21 12:00",
+    "title": "Apartment",
+    "body": "Lease at 48 Linden Street, Apt 3B, Somerville, MA 02143 ends Feb 28. Decide on renewal by Jan 15. Rent up 3%."
+  },
+  {
+    "id": "note_006",
+    "type": "note",
+    "date": "2026-11-22 16:00",
+    "title": "Forecast notes",
+    "body": "Holiday uplift assumed at 18% based on last two years. Rachel wants sensitivity analysis at 10% and 25%."
+  },
+  {
+    "id": "note_003",
+    "type": "note",
+    "date": "2026-11-25 21:00",
+    "title": "Doctor questions",
+    "body": "Ask Dr. Park about the lab results and whether to adjust the dosage. Bring insurance card."
+  },
+  {
+    "id": "note_008",
+    "type": "note",
+    "date": "2026-11-25 21:00",
+    "title": "Self-assessment draft",
+    "body": "Led churn dashboard, reduced report time by 30%, mentored Priya on dbt."
+  },
+  {
+    "id": "note_018",
+    "type": "note",
+    "date": "2026-11-29 12:00",
+    "title": "Offsite prep",
+    "body": "Prepare a 5 minute demo of the churn dashboard for the Dec 18 offsite."
+  },
+  {
+    "id": "note_015",
+    "type": "note",
+    "date": "2026-12-02 17:00",
+    "title": "Contacts",
+    "body": "Landlord Marcus Chen 617-555-0151. Clinic 617-555-0109. Arjun 857-555-0124."
+  },
+  {
+    "id": "note_012",
+    "type": "note",
+    "date": "2026-12-03 10:00",
+    "title": "Workout plan",
+    "body": "Spin Tue and Thu, hike Saturday, yoga Sunday."
+  },
+  {
+    "id": "note_001",
+    "type": "note",
+    "date": "2026-12-04 18:00",
+    "title": "Grocery list",
+    "body": "Oat milk, spinach, eggs, rice, lentils, coffee beans."
+  },
+  {
+    "id": "note_005",
+    "type": "note",
+    "date": "2026-12-05 09:00",
+    "title": "Churn dashboard ideas",
+    "body": "Add cohort retention curve, filter by plan tier, highlight accounts with usage drop over 40%."
+  },
+  {
+    "id": "note_017",
+    "type": "note",
+    "date": "2026-12-05 18:00",
+    "title": "Birthday dinner",
+    "body": "Book a table for 6 on Dec 13 at 7pm. Mom likes Italian."
+  },
+  {
+    "id": "note_013",
+    "type": "note",
+    "date": "2026-12-06 21:00",
+    "title": "Passwords hint",
+    "body": "Use the password manager, never write passwords in notes."
+  },
+  {
+    "id": "note_019",
+    "type": "note",
+    "date": "2026-12-06 21:00",
+    "title": "Recipe",
+    "body": "Lentil soup: lentils, carrots, cumin, garlic, lemon. 40 minutes."
+  }
+]

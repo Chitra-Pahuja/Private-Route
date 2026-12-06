@@ -1,0 +1,109 @@
+{
+  "persona": {
+    "name": "Maya Raghunathan",
+    "email": "maya.raghunathan@mailbox-demo.com",
+    "phone": "617-555-0142",
+    "address": "48 Linden Street, Apt 3B, Somerville, MA 02143",
+    "employer": "Brightline Analytics",
+    "role": "Data Analyst"
+  },
+  "contacts": [
+    {
+      "name": "Daniel Okafor",
+      "rel": "manager",
+      "email": "d.okafor@brightline-demo.com",
+      "phone": "617-555-0177"
+    },
+    {
+      "name": "Priya Venkatesh",
+      "rel": "teammate",
+      "email": "priya.v@brightline-demo.com",
+      "phone": "617-555-0193"
+    },
+    {
+      "name": "Lucas Moreau",
+      "rel": "teammate",
+      "email": "lucas.m@brightline-demo.com",
+      "phone": "617-555-0118"
+    },
+    {
+      "name": "Hannah Brooks",
+      "rel": "HR partner",
+      "email": "h.brooks@brightline-demo.com",
+      "phone": "617-555-0160"
+    },
+    {
+      "name": "Arjun Raghunathan",
+      "rel": "brother",
+      "email": "arjun.r@mailbox-demo.com",
+      "phone": "857-555-0124"
+    },
+    {
+      "name": "Sofia Delgado",
+      "rel": "friend",
+      "email": "sofia.delgado@mailbox-demo.com",
+      "phone": "857-555-0185"
+    },
+    {
+      "name": "Dr. Elaine Park",
+      "rel": "doctor",
+      "email": "frontdesk@parkclinic-demo.com",
+      "phone": "617-555-0109"
+    },
+    {
+      "name": "Marcus Chen",
+      "rel": "landlord",
+      "email": "marcus.chen@mailbox-demo.com",
+      "phone": "617-555-0151"
+    },
+    {
+      "name": "Rachel Kim",
+      "rel": "client at Northwind Retail",
+      "email": "rkim@northwind-demo.com",
+      "phone": "212-555-0133"
+    }
+  ],
+  "sensitive": {
+    "salary": "$94,500",
+    "bank_last4": "4417",
+    "insurance_id": "BCX-883-21907",
+    "dob": "March 14, 1997"
+  },
+  "all_pii_values": [
+    "Maya Raghunathan",
+    "maya.raghunathan@mailbox-demo.com",
+    "617-555-0142",
+    "48 Linden Street, Apt 3B, Somerville, MA 02143",
+    "Daniel Okafor",
+    "d.okafor@brightline-demo.com",
+    "617-555-0177",
+    "Priya Venkatesh",
+    "priya.v@brightline-demo.com",
+    "617-555-0193",
+    "Lucas Moreau",
+    "lucas.m@brightline-demo.com",
+    "617-555-0118",
+    "Hannah Brooks",
+    "h.brooks@brightline-demo.com",
+    "617-555-0160",
+    "Arjun Raghunathan",
+    "arjun.r@mailbox-demo.com",
+    "857-555-0124",
+    "Sofia Delgado",
+    "sofia.delgado@mailbox-demo.com",
+    "857-555-0185",
+    "Dr. Elaine Park",
+    "frontdesk@parkclinic-demo.com",
+    "617-555-0109",
+    "Marcus Chen",
+    "marcus.chen@mailbox-demo.com",
+    "617-555-0151",
+    "Rachel Kim",
+    "rkim@northwind-demo.com",
+    "212-555-0133",
+    "$94,500",
+    "4417",
+    "BCX-883-21907",
+    "March 14, 1997"
+  ]
+}
