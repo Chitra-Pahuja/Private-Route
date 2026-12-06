@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+chroma_db/
+.venv/
+venv/
+.DS_Store
+eval/results/
