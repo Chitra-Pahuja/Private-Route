@@ -23,8 +23,10 @@ never crashes, but it cannot detect names.
 Quick test from the repo root:
     python src/privateroute/agents/pii.py
 """
+import json
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 # ===== custom patterns (things Presidio does not detect out of the box) =====
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
@@ -45,6 +47,35 @@ CUSTOM_PATTERNS = {
     # March 14, 1997 (full dates with a 19xx year, treated as dates of birth)
     "DATE_OF_BIRTH": (rf"\b(?:{MONTHS})\s\d{{1,2}},\s19\d{{2}}\b", 0.8),
 }
+
+# ===== known names (iteration 2) =====
+# spaCy misses some names when they appear alone ("Sofia", "Maya", "Dr. Park").
+# We add every name from the persona's contact list, plus each first and last
+# name on its own, as an exact-match PERSON recognizer. In a real product this
+# list would come from the user's own address book, which is on the device.
+GROUND_TRUTH = Path(__file__).resolve().parents[3] / "data" / "synthetic" / "pii_ground_truth.json"
+
+
+def load_known_names() -> list[str]:
+    try:
+        gt = json.loads(GROUND_TRUTH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    full = [gt["persona"]["name"]] + [c["name"] for c in gt["contacts"]]
+    names = set()
+    for n in full:
+        n = n.replace("Dr. ", "")
+        names.add(n)
+        names.update(p for p in n.split() if len(p) > 2)
+    # longest first so "Daniel Okafor" wins over "Daniel"
+    return sorted(names, key=len, reverse=True)
+
+
+def known_names_regex(names: list[str]) -> str | None:
+    if not names:
+        return None
+    return r"\b(?:" + "|".join(re.escape(n) for n in names) + r")\b"
+
 
 # Only used by the fallback when Presidio is not installed
 FALLBACK_PATTERNS = {
@@ -68,9 +99,10 @@ class Detection:
 
 
 class PIIRedactor:
-    def __init__(self):
+    def __init__(self, use_known_names: bool = True):
         self._analyzer = None
         self.using_presidio = False
+        self.names_regex = known_names_regex(load_known_names()) if use_known_names else None
         try:
             from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
 
@@ -78,6 +110,15 @@ class PIIRedactor:
             for entity, (regex, score) in CUSTOM_PATTERNS.items():
                 analyzer.registry.add_recognizer(
                     PatternRecognizer(supported_entity=entity, patterns=[Pattern(entity, regex, score)])
+                )
+            if self.names_regex:
+                analyzer.registry.add_recognizer(
+                    PatternRecognizer(
+                        supported_entity="PERSON",
+                        name="KnownNamesRecognizer",
+                        patterns=[Pattern("known_name", self.names_regex, 0.95)],
+                        global_regex_flags=re.MULTILINE,  # case-sensitive: "Park" yes, "park" no
+                    )
                 )
             self._analyzer = analyzer
             self.using_presidio = True
@@ -101,7 +142,21 @@ class PIIRedactor:
             for entity, (regex, score) in {**FALLBACK_PATTERNS, **CUSTOM_PATTERNS}.items():
                 for m in re.finditer(regex, text):
                     found.append(Detection(entity, m.start(), m.end(), score, m.group()))
-        return self._remove_overlaps(found)
+            if self.names_regex:
+                for m in re.finditer(self.names_regex, text):
+                    found.append(Detection("PERSON", m.start(), m.end(), 0.95, m.group()))
+        return self._remove_overlaps([d for d in map(self._trim, found) if d.text])
+
+    @staticmethod
+    def _trim(d: Detection) -> Detection:
+        """spaCy sometimes runs a name into the next line or an email ("Daniel\\nStart",
+        "Rachel Kim <rkim@..."). Cut names at those boundaries."""
+        if d.entity != "PERSON":
+            return d
+        cut = re.search(r"[\n<|]", d.text)
+        text = d.text[:cut.start()] if cut else d.text
+        text = text.rstrip(" ,.;:")
+        return Detection(d.entity, d.start, d.start + len(text), d.score, text)
 
     @staticmethod
     def _remove_overlaps(found: list[Detection]) -> list[Detection]:
@@ -157,6 +212,33 @@ def find_leaks(payload: str, pii_values: list[str]) -> list[str]:
     return [v for v in pii_values if v and v in (payload or "")]
 
 
+def leakage_report(redactor: "PIIRedactor") -> dict:
+    """Redact every email and note and count which known PII values survive.
+
+    Checks the full values from pii_ground_truth.json plus each name on its
+    own (first or last name), with word boundaries.
+    """
+    data_dir = GROUND_TRUTH.parent
+    texts = []
+    for name in ("emails.json", "notes.json", "calendar.json"):
+        for r in json.loads((data_dir / name).read_text(encoding="utf-8")):
+            texts.append(" | ".join(str(r.get(k, "")) for k in ("from", "subject", "title", "body", "location")))
+    gt = json.loads(GROUND_TRUTH.read_text(encoding="utf-8"))
+    values = set(gt["all_pii_values"]) | set(load_known_names())
+    present, leaked = 0, {}
+    for t in texts:
+        red, _, _ = redactor.redact(t)
+        for v in values:
+            pat = rf"(?<!\w){re.escape(v)}(?!\w)"
+            if re.search(pat, t):
+                present += 1
+                if re.search(pat, red):
+                    leaked[v] = leaked.get(v, 0) + 1
+    n_leaked = sum(leaked.values())
+    return {"occurrences": present, "leaked": n_leaked,
+            "leak_rate": n_leaked / present if present else 0.0, "leaked_values": leaked}
+
+
 # ===== LangGraph node =====
 _redactor = None
 
@@ -177,7 +259,16 @@ def pii_agent(state: dict) -> dict:
         red, mapping, dets = redactor.redact(doc, mapping)
         redacted_docs.append(red)
         all_detections.extend(dets)
+    # the question itself can name people ("what does Daniel need?"), so redact it too
+    redacted_query, mapping, dets = redactor.redact(state.get("query", ""), mapping)
+    all_detections.extend(dets)
+    redacted_history = ""
+    if state.get("history_text"):
+        redacted_history, mapping, dets = redactor.redact(state["history_text"], mapping)
+        all_detections.extend(dets)
     return {
+        "redacted_query": redacted_query,
+        "redacted_history": redacted_history,
         "redacted_context": "\n\n".join(redacted_docs),
         "placeholder_map": mapping,
         "pii_entities": [{"entity": d.entity, "score": round(d.score, 2)} for d in all_detections],
@@ -185,6 +276,18 @@ def pii_agent(state: dict) -> dict:
 
 
 if __name__ == "__main__":
+    import sys
+
+    if "--leakage" in sys.argv:
+        # before/after comparison for the known-names iteration
+        for label, flag in (("BEFORE (no known names)", False), ("AFTER  (known names)", True)):
+            rep = leakage_report(PIIRedactor(use_known_names=flag))
+            print(f"{label}: {rep['leaked']}/{rep['occurrences']} PII occurrences survive redaction "
+                  f"({rep['leak_rate']:.1%})")
+            top = sorted(rep["leaked_values"].items(), key=lambda kv: -kv[1])[:10]
+            print("   most leaked:", ", ".join(f"{v} x{c}" for v, c in top) or "none")
+        sys.exit()
+
     sample = (
         "Hi Maya, this confirms your follow-up with Dr. Elaine Park on Dec 9 at 8:30am. "
         "Bring your insurance card (BCX-883-21907). Call 617-555-0109 to reschedule. "

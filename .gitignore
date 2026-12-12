@@ -7,3 +7,5 @@ chroma_db/
 venv/
 .DS_Store
 eval/results/
+*.egg-info/
+.claude/

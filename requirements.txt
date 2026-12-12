@@ -1,7 +1,7 @@
 langchain
 langchain-community
 langchain-openai
-langchain-anthropic
+langchain-google-genai
 langchain-ollama
 langgraph
 chromadb
@@ -9,7 +9,6 @@ sentence-transformers
 presidio-analyzer
 presidio-anonymizer
 spacy
-faker
 gradio
 python-dotenv
 pandas
