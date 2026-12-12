@@ -59,9 +59,13 @@ def is_follow_up(question: str) -> bool:
 def memory_agent(state: dict) -> dict:
     turns = recent_turns(state.get("history"))
     if not turns:
-        return {"search_query": state["query"], "history_text": ""}
+        return {"search_query": state["query"], "history_text": "", "history_questions": ""}
+    # Full turns (questions + answers) are only ever shown to the LOCAL model.
     history_text = "\n".join(f"User: {q}\nAssistant: {a}" for q, a in turns)
+    # Cloud models only get the earlier questions. Earlier answers can contain real
+    # values that were restored locally (e.g. a salary), so they never leave the device.
+    history_questions = "\n".join(f"User: {q}" for q, a in turns)
     search = state["query"]
     if is_follow_up(search):
         search = f"{turns[-1][0]} {search}"
-    return {"search_query": search, "history_text": history_text}
+    return {"search_query": search, "history_text": history_text, "history_questions": history_questions}

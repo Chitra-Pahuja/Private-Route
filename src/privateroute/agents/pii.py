@@ -262,10 +262,15 @@ def pii_agent(state: dict) -> dict:
     # the question itself can name people ("what does Daniel need?"), so redact it too
     redacted_query, mapping, dets = redactor.redact(state.get("query", ""), mapping)
     all_detections.extend(dets)
+    # For cloud models we only send the earlier QUESTIONS (see memory agent), redacted.
     redacted_history = ""
-    if state.get("history_text"):
-        redacted_history, mapping, dets = redactor.redact(state["history_text"], mapping)
+    if state.get("history_questions"):
+        redacted_history, mapping, dets = redactor.redact(state["history_questions"], mapping)
         all_detections.extend(dets)
+    # Safety net: any value already in the lookup table must not appear in cloud text.
+    for placeholder, value in mapping.items():
+        redacted_query = redacted_query.replace(value, placeholder)
+        redacted_history = redacted_history.replace(value, placeholder)
     return {
         "redacted_query": redacted_query,
         "redacted_history": redacted_history,

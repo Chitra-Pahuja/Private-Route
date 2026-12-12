@@ -5,8 +5,9 @@ from typing import TypedDict
 class AgentState(TypedDict, total=False):
     query: str
     history: list[dict]           # earlier chat turns [{'role', 'content'}], stays on device
-    history_text: str             # last turns as text (raw)
-    redacted_history: str         # same, redacted, for cloud models
+    history_text: str             # last turns as text (raw, local model only)
+    history_questions: str        # earlier questions only (what cloud models may see, after redaction)
+    redacted_history: str         # history_questions with PII replaced, for cloud models
     redacted_query: str           # the question with PII replaced, for cloud models
     search_query: str             # query used for retrieval (adds context for follow-ups)
     mode: str                     # "privateroute" | "always_cloud" | "always_local"
