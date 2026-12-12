@@ -21,6 +21,8 @@ def get_collection():
 
 def retrieve(query: str, k: int = TOP_K) -> tuple[list[str], list[str], list[float]]:
     col = get_collection()
+    if col.count() == 0:
+        raise RuntimeError("the document store is empty. Run: python -m privateroute.ingest")
     res = col.query(query_texts=[query], n_results=min(k, col.count()))
     return res["documents"][0], res["ids"][0], res["distances"][0]
 

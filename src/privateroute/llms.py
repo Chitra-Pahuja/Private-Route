@@ -40,6 +40,7 @@ def _get_client(route: str):
 
         client = ChatOllama(
             model=LOCAL_MODEL, base_url=OLLAMA_BASE_URL, temperature=0,
+            num_ctx=8192,  # Ollama's default window is small and silently drops the start of long prompts
             num_predict=600, client_kwargs={"timeout": LOCAL_TIMEOUT},
         )
     elif route == "gpt4o":
@@ -102,8 +103,19 @@ def call_with_fallback(route: str, system: str, user: str, local_user: str | Non
     real (unredacted) context, because the local model is private.
     """
     try:
+        _get_client(route)  # a missing API key fails here, before anything is sent
+    except Exception as exc:
+        if route == "local":
+            raise
+        out = call_llm("local", system, local_user or user)
+        out["notice"] = f"{ROUTE_LABELS[route]} is not configured ({exc}). Answered locally instead."
+        out["fell_back"] = True
+        out["sent_to_cloud"] = False
+        return out
+    try:
         out = call_llm(route, system, user)
         out["notice"] = ""
+        out["sent_to_cloud"] = route != "local"
         return out
     except Exception as exc:
         if route == "local":
@@ -113,6 +125,7 @@ def call_with_fallback(route: str, system: str, user: str, local_user: str | Non
         out = call_llm("local", system, local_user or user)
         out["notice"] = f"{ROUTE_LABELS[route]} failed ({type(exc).__name__}: {str(exc)[:120]}). Answered locally instead."
         out["fell_back"] = True
+        out["sent_to_cloud"] = True  # the request was attempted, so count it for the leakage eval
         return out
 
 

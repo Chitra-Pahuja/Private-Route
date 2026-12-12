@@ -22,7 +22,7 @@
   {
     "id": "email_011",
     "type": "email",
-    "from": "Lucas Moreau <lucas.m@brightline-demo.com>",
+    "from": "Priya Venkatesh <priya.v@brightline-demo.com>",
     "to": "Maya Raghunathan <maya.raghunathan@mailbox-demo.com>",
     "date": "2026-11-04 16:00",
     "subject": "Re: standup notes",
@@ -82,11 +82,11 @@
   {
     "id": "email_036",
     "type": "email",
-    "from": "Lucas Moreau <lucas.m@brightline-demo.com>",
+    "from": "Priya Venkatesh <priya.v@brightline-demo.com>",
     "to": "Maya Raghunathan <maya.raghunathan@mailbox-demo.com>",
     "date": "2026-11-09 17:30",
     "subject": "Update on Q4 churn dashboard",
-    "body": "Quick update on the Q4 churn dashboard: progress is on track, next checkpoint is Friday. Lucas",
+    "body": "Quick update on the Q4 churn dashboard: progress is on track, next checkpoint is Friday. Priya",
     "category": "work"
   },
   {
@@ -112,7 +112,7 @@
   {
     "id": "email_004",
     "type": "email",
-    "from": "Lucas Moreau <lucas.m@brightline-demo.com>",
+    "from": "Priya Venkatesh <priya.v@brightline-demo.com>",
     "to": "Maya Raghunathan <maya.raghunathan@mailbox-demo.com>",
     "date": "2026-11-14 17:45",
     "subject": "SQL query for cohorts",
@@ -172,11 +172,11 @@
   {
     "id": "email_005",
     "type": "email",
-    "from": "Lucas Moreau <lucas.m@brightline-demo.com>",
+    "from": "Priya Venkatesh <priya.v@brightline-demo.com>",
     "to": "Maya Raghunathan <maya.raghunathan@mailbox-demo.com>",
     "date": "2026-11-16 16:30",
     "subject": "Coffee chat?",
-    "body": "Want to grab coffee Wednesday? Call me at 617-555-0118 if easier. Priya",
+    "body": "Want to grab coffee Wednesday? Call me at 617-555-0193 if easier. Priya",
     "category": "work"
   },
   {

@@ -17,10 +17,11 @@ REASONING_WORDS = [
     "pros and cons", "how many", "total", "free time", "am i free", "busy", "deadlines",
     "before i", "in what order", "rank", "why",
 ]
+# Kept narrow on purpose: "Mom's birthday dinner" or "call the bank" are not requests for a raw value.
 RAW_PII_WORDS = [
-    "salary", "insurance id", "insurance number", "insurance card", "bank", "account number",
+    "salary", "insurance id", "insurance number", "insurance card", "bank account", "account number",
     "account ending", "phone number", "phone", "number for", "my address", "address",
-    "date of birth", "birthday", "email address", "ssn",
+    "date of birth", "my birthday", "when was i born", "email address", "ssn",
 ]
 
 

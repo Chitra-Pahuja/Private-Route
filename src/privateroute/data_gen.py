@@ -62,7 +62,8 @@ def fmt(dt):
 
 # ===== emails =====
 def build_emails(rng):
-    m, p, l, hr = C["manager"], C["teammate"], CONTACTS[2], C["HR partner"]
+    # two contacts share the "teammate" role, so pick them by position (C["teammate"] is Lucas)
+    m, p, l, hr = C["manager"], CONTACTS[1], CONTACTS[2], C["HR partner"]
     bro, fr, doc, land, cl = C["brother"], C["friend"], C["doctor"], C["landlord"], C["client at Northwind Retail"]
     me = PERSONA
 

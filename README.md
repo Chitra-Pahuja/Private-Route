@@ -32,6 +32,26 @@ Applied Generative AI (IE5374), Team 2: Kavin, Jogeashwini, Chitra.
     python -m privateroute.graph "When is my doctor's appointment?"
     python -m privateroute.agents.pii --leakage   # PII leakage before/after known names
     python app/app.py                    # launch UI
-    python eval/run_eval.py              # run evaluation
+    python eval/run_eval.py              # run evaluation (needs API keys + Ollama)
+    python eval/run_eval.py --fake-llm   # smoke test: no keys needed; routing + leakage still real
+    python docs/make_architecture.py     # redraw docs/architecture.png
+
+## Evaluation
+Follows Section 10 of the project plan. `eval/queries.json` holds 17 questions in the plan's format
+(`id`, `question`, `type`, `expected_route`, `reference_answer`, plus `expected_keywords` and
+`relevant_ids`): easy lookups, sensitive raw-value questions, multi-step reasoning, long summaries,
+a follow-up, and edge cases (empty question, off-topic question, prompt-injection email).
+
+`eval/run_eval.py` runs them through PrivateRoute, always-cloud and always-local and reports
+PII leakage rate, answer quality (LLM-as-judge, 1-5, against the reference answer), latency and cost
+(overall and per route), routing accuracy, keyword accuracy and retrieval recall. Results go to
+`eval/results/` (gitignored): `results.csv`, `summary.csv`, `by_route.csv`, `summary.md` and charts.
+
+## Colab
+`notebooks/PrivateRoute.ipynb` installs everything (including Ollama), walks through each agent,
+runs the evaluation and launches the Gradio demo with a share link. Add `OPENAI_API_KEY` and
+`GEMINI_API_KEY` as Colab secrets, or set `OFFLINE = True` to run without keys.
+
+![Architecture](docs/architecture.png)
 
 All data in this repo is synthetic. No real personal data is used.

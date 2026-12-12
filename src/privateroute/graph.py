@@ -13,6 +13,7 @@ Use it from anywhere:
     from privateroute.graph import run_query
     result = run_query("When is my doctor's appointment?")
 """
+import re
 import time
 
 from langgraph.graph import END, START, StateGraph
@@ -35,10 +36,18 @@ SCOPE_MESSAGE = (
 
 
 # ===== nodes that live here =====
+GREETING = re.compile(r"^\s*(hi|hello|hey|thanks|thank you|ok|okay|good (morning|afternoon|evening))[\s!.?]*$",
+                      re.IGNORECASE)
+
+
 def check_input(state: dict) -> dict:
-    if not (state.get("query") or "").strip():
+    query = (state.get("query") or "").strip()
+    if not query:
         return {"final_answer": "Please type a question about Maya's emails, notes or calendar.", "route": "none",
                 "route_reason": "Empty input: no model was called"}
+    if GREETING.match(query):
+        return {"final_answer": "Hi! " + SCOPE_MESSAGE.split(". ", 1)[1], "route": "none",
+                "route_reason": "Greeting: no model was called"}
     return {}
 
 
@@ -79,8 +88,9 @@ def llm_node(state: dict) -> dict:
         "cost_usd": out["cost_usd"],
         "llm_latency_ms": out["llm_latency_ms"],
         "notice": out["notice"],
-        # exactly what was sent to the cloud (attempted counts too, for the leakage eval)
-        "outbound_payload": "" if route == "local" else f"SYSTEM:\n{SYSTEM_PROMPT}\nUSER:\n{prompt}",
+        # exactly what was sent to the cloud (a failed attempt counts too, for the leakage eval;
+        # nothing is recorded when the cloud model was never called, e.g. a missing API key)
+        "outbound_payload": f"SYSTEM:\n{SYSTEM_PROMPT}\nUSER:\n{prompt}" if out.get("sent_to_cloud") else "",
         # a local fallback answered from raw text, so nothing needs restoring
         "placeholder_map": {} if out.get("fell_back") else state.get("placeholder_map", {}),
     }

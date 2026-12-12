@@ -12,11 +12,14 @@ import re
 MAX_TURNS = 2          # question/answer pairs kept
 MAX_CHARS = 600        # per answer, so history never crowds out the documents
 
+# Words that only make sense with an earlier turn. Generic words like "and" or "more"
+# are left out, so standalone questions are not mixed with the previous topic.
 FOLLOW_UP = re.compile(
-    r"\b(it|its|that|this|those|these|they|them|their|he|him|his|she|her|there|then|"
-    r"the one|same|else|more|again|also|what about|how about|and)\b",
+    r"\b(it|its|that one|this one|those|these|they|them|their|he|him|his|she|her|there|"
+    r"the one|same|what about|how about)\b",
     re.IGNORECASE,
 )
+SHORT_REF = re.compile(r"\b(that|this)\b", re.IGNORECASE)
 
 
 def _text(content) -> str:
@@ -45,7 +48,12 @@ def recent_turns(history: list | None) -> list[tuple[str, str]]:
 
 
 def is_follow_up(question: str) -> bool:
-    return len(question.split()) <= 3 or bool(FOLLOW_UP.search(question))
+    # No word-count rule: "hi" or "tell a joke" must not borrow the previous question's
+    # documents, or the off-topic guard in retrieval is bypassed.
+    if FOLLOW_UP.search(question):
+        return True
+    # "that"/"this" also appear in standalone questions, so only count them in short ones
+    return len(question.split()) <= 6 and bool(SHORT_REF.search(question))
 
 
 def memory_agent(state: dict) -> dict:
